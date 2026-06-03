@@ -1,0 +1,743 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Навигация по регламентам</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="320beaa8-6364-8185-855b-d9fee92ed6df" class="page sans"><header><h1 class="page-title" dir="auto">Навигация по регламентам</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><blockquote id="6ede84a2-4c0f-431f-a3bd-22e0fd762ed0" class="">💡 Это стартовая точка. Карта всех документов раздела «Регламенты», порядок чтения и быстрый поиск по ситуации. Номера в скобках — исходные номера из плана запуска.</blockquote></div><div style="display:contents" dir="auto"><hr id="f9ac2346-0d54-4de1-9271-2ff042e46bd9"/></div><div style="display:contents" dir="auto"><h1 id="e4c8e9f4-0839-4dc5-854f-623c757c315a" class="">КТО ВЫ — ЧТО ЧИТАТЬ</h1></div><div style="display:contents" dir="ltr"><table id="c2c5c0bc-5680-4ddf-bdca-4ebb1a69908a" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="274d91eb-2ffa-4c5a-9a1c-1a35238a1ee4"><th id="qNrP" class="simple-table-header-color simple-table-header">Роль</th><th id="SSVZ" class="simple-table-header-color simple-table-header">Документы</th><th id=":sVb" class="simple-table-header-color simple-table-header">Порядок</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="71e94eff-1310-4a34-a6e5-7d9b9c9e71c2"><td id="qNrP" class=""><strong>Новый администратор</strong></td><td id="SSVZ" class="">1.1 Базовые понятия → 1.2 Роли → 3.1 Правила → 4.2 Травма → 5.1 Инструктаж → 5.2 Чеклист</td><td id=":sVb" class="">1.1 → 1.2 → 3.1 → 4.2 → 5.1 → 5.2</td></tr></div><div style="display:contents" dir="ltr"><tr id="806ec75a-86cc-4393-ba54-382c550a3453"><td id="qNrP" class=""><strong>Управляющий</strong></td><td id="SSVZ" class="">Все документы</td><td id=":sVb" class="">По порядку ниже</td></tr></div><div style="display:contents" dir="ltr"><tr id="b636ae96-fd56-480f-b2f5-32b55951e150"><td id="qNrP" class=""><strong>Коммерческий блок</strong></td><td id="SSVZ" class="">1.1 Базовые понятия → 3.2 Лиги/школы/корп.</td><td id=":sVb" class="">1.1 → 3.2</td></tr></div><div style="display:contents" dir="ltr"><tr id="9509446a-0c25-465f-8158-8b85b231d223"><td id="qNrP" class=""><strong>Технический персонал / АХО</strong></td><td id="SSVZ" class="">1.1 Базовые понятия → 2.5 Клининг → 2.2 Открытие/закрытие</td><td id=":sVb" class="">1.1 → 2.5 → 2.2</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><hr id="86b5994c-4f16-4625-bf44-bc02a085b703"/></div><div style="display:contents" dir="auto"><h1 id="9f1978c2-b25f-4e70-9ad1-3f6cc51fd358" class="">КАРТА ДОКУМЕНТОВ</h1></div><div style="display:contents" dir="auto"><h2 id="00f75125-13af-44a1-a3bc-2778799de404" class="">РАЗДЕЛ 1. ОСНОВЫ</h2></div><div style="display:contents" dir="auto"><h2 id="0bc3a69b-09cb-488d-a6af-7d055cf5d206" class="">1.1 Базовые понятия стадиона «Арена» (3.1)</h2></div><div style="display:contents" dir="auto"><p id="f172ce67-dd85-4cea-844d-af0eaea79025" class=""><a href="https://www.notion.so/320beaa8636481159b1be0941275544e">Открыть →</a></p></div><div style="display:contents" dir="auto"><p id="2129237d-7c2a-4f5c-9678-8ff12cece747" class=""><strong>Для кого:</strong> все сотрудники без исключения</p></div><div style="display:contents" dir="auto"><p id="d2f0dba6-db13-4ade-9203-3d5bf523e794" class=""><strong>Читать:</strong> первым, до любых других документов</p></div><div style="display:contents" dir="auto"><p id="a1fcc754-970c-41fc-aae7-8cfdf589ba6e" class=""><strong>Содержит:</strong> термины, зоны, типы клиентов, форматы игры, метрики, способы оплаты</p></div><div style="display:contents" dir="auto"><hr id="bf9ed07c-843c-465c-9b86-f7b52a7f8d04"/></div><div style="display:contents" dir="auto"><h2 id="e3296129-6365-4753-ade0-94fd7446768d" class="">1.2 Роли и ответственность (2.1)</h2></div><div style="display:contents" dir="auto"><p id="b2c62d0d-f913-4c62-a443-07c8202e1850" class=""><a href="https://www.notion.so/32fbeaa863648142bb9aec3337bacafc">Открыть →</a></p></div><div style="display:contents" dir="auto"><p id="2b011017-b1fb-4df4-9d02-f30a4b426526" class=""><strong>Для кого:</strong> весь персонал</p></div><div style="display:contents" dir="auto"><p id="b7e0115a-14c2-48b3-bf2e-3954c2a76b86" class=""><strong>Содержит:</strong> состав команды, зоны ответственности, схема эскалации, ключевые контакты (Леонид +7 917 597 0888)</p></div><div style="display:contents" dir="auto"><hr id="157be7b7-1aaa-4360-a305-5b86069938fb"/></div><div style="display:contents" dir="auto"><h2 id="ec70edca-df2c-4562-89ef-86a2fd081490" class="">1.3 Ключи и зоны доступа (2.5)</h2></div><div style="display:contents" dir="auto"><p id="a4df21e5-e59f-482e-983c-548928065139" class=""><a href="https://www.notion.so/32fbeaa8636481988aa3fa14823b765e">Открыть →</a></p></div><div style="display:contents" dir="auto"><p id="0a60e26d-45df-40d8-8f9e-4b98d513495b" class=""><strong>Для кого:</strong> управляющий, администраторы</p></div><div style="display:contents" dir="auto"><p id="47d7f152-095f-4432-8131-8e4462f0384c" class=""><strong>Содержит:</strong> схема 2 входов / 2 выходов, зоны доступа по ролям, распределение ключей, действия при утере</p></div><div style="display:contents" dir="auto"><hr id="22cd7e80-7f4b-4aa8-b13a-9558a39a9c36"/></div><div style="display:contents" dir="auto"><h2 id="ef3e08a1-2955-46dd-9f02-c30555540856" class="">РАЗДЕЛ 2. ОПЕРАЦИОННАЯ РАБОТА</h2></div><div style="display:contents" dir="auto"><h2 id="ee32405a-b948-40b8-8cf3-f58d6ef2c0cc" class="">2.1 Сценарии работы стадиона (2.2)</h2></div><div style="display:contents" dir="auto"><p id="b53bcae2-4735-4f64-85ca-c89ae811b4a7" class=""><a href="https://www.notion.so/321beaa8636481539e2fe3b4529d568f">Открыть →</a></p></div><div style="display:contents" dir="auto"><p id="864f67aa-a2a4-4820-882d-24de44c04498" class=""><strong>Для кого:</strong> администраторы, операционная команда</p></div><div style="display:contents" dir="auto"><p id="822813ff-cc65-4a1b-b4bd-0026aa07a597" class=""><strong>Содержит:</strong> 7 сценариев — будний, выходной, турнирный, корпоратив, детские группы, технический день, экстренное закрытие</p></div><div style="display:contents" dir="auto"><hr id="685cc12c-4481-40a0-bf99-69cbea722a88"/></div><div style="display:contents" dir="auto"><h2 id="62190bb2-230a-4e28-80df-bf9a10b8b6c8" class="">2.2 Открытие и закрытие стадиона (2.3)</h2></div><div style="display:contents" dir="auto"><p id="1c9e34b5-39c4-4dd7-adf3-bcf8f1f828bd" class=""><a href="https://www.notion.so/321beaa86364810794f8e069107d77fb">Открыть →</a></p></div><div style="display:contents" dir="auto"><p id="5ad1a3da-1345-477d-9e15-adab1dd86842" class=""><strong>Для кого:</strong> администраторы</p></div><div style="display:contents" dir="auto"><p id="56d19456-28ed-42a7-8235-688298f2eca5" class=""><strong>Читать:</strong> каждую смену</p></div><div style="display:contents" dir="auto"><p id="0570b62a-6e80-4ae4-aeb1-02fc5b40e93a" class=""><strong>Содержит:</strong> чек-листы открытия (09:00) и закрытия, приём/сдача объекта охране, нестандартные ситуации</p></div><div style="display:contents" dir="auto"><hr id="f629bb88-35fc-4bf4-843a-ea20ba2162d5"/></div><div style="display:contents" dir="auto"><h2 id="660addef-70a0-406c-874b-ddcc3b02d193" class="">2.3 Управление расписанием, опоздания и неявки (2.4)</h2></div><div style="display:contents" dir="auto"><p id="aad10998-7694-4cc8-8b64-f314b5b49810" class=""><a href="https://www.notion.so/32fbeaa8636481adba7edc2dd97c142c">Открыть →</a></p></div><div style="display:contents" dir="auto"><p id="ad62b083-4e55-4428-8e2d-74fa4aa3964a" class=""><strong>Для кого:</strong> администраторы, управляющий</p></div><div style="display:contents" dir="auto"><p id="e30da6e3-e107-4fda-ac02-97a75a20d7bb" class=""><strong>Содержит:</strong> сетка 10 слотов × 80 минут (09:20–22:40), приоритеты, алгоритм при опоздании и неявке</p></div><div style="display:contents" dir="auto"><hr id="35991722-93ea-4e21-bc9f-da62952f51ce"/></div><div style="display:contents" dir="auto"><h2 id="6850fc4b-63b3-4e48-a35f-ca75687abff8" class="">2.4 Работа с клиентами на объекте (2.6)</h2></div><div style="display:contents" dir="auto"><p id="0d21f311-d15d-4066-b7c0-3f8f613157c5" class=""><a href="https://www.notion.so/32fbeaa86364811bbc78d3ee525cc88b">Открыть →</a></p></div><div style="display:contents" dir="auto"><p id="e7ad324a-1c44-4e68-b435-cbcb5d6c66d9" class=""><strong>Для кого:</strong> администраторы</p></div><div style="display:contents" dir="auto"><p id="267eba04-3f15-49e9-ba51-55e149f49aae" class=""><strong>Содержит:</strong> стандарт встречи команды, проверка по расписанию, алгоритм в спорных ситуациях, проводы клиентов</p></div><div style="display:contents" dir="auto"><hr id="b676ff97-0aad-4bdd-8bbd-0ff2ed89edd7"/></div><div style="display:contents" dir="auto"><h2 id="0b4d605c-b2e9-4061-88a7-5916b127ada7" class="">2.5 Клининг и порядок (2.8)</h2></div><div style="display:contents" dir="auto"><p id="788f612a-a46c-454e-823f-864a94a5980f" class=""><a href="https://www.notion.so/32fbeaa86364817199f2f00213360efc">Открыть →</a></p></div><div style="display:contents" dir="auto"><p id="84be5546-788f-4c64-baa8-414f2199493d" class=""><strong>Для кого:</strong> администраторы, уборщицы (под руководством АХО)</p></div><div style="display:contents" dir="auto"><p id="749c76bf-9e90-4ad3-ae96-8ec41fabbae1" class=""><strong>Содержит:</strong> зоны и стандарты чистоты, график уборки, чек-лист между слотами, расходники (кладовка)</p></div><div style="display:contents" dir="auto"><hr id="978d7f96-b298-4cf3-be34-4f5d06d728a1"/></div><div style="display:contents" dir="auto"><h2 id="cfeb006f-a5fa-488c-8280-7d00d018d3ac" class="">РАЗДЕЛ 3. ПРАВИЛА И ПАРТНЁРЫ</h2></div><div style="display:contents" dir="auto"><h2 id="2ad9b069-7002-418e-932c-2e9d2aed89d2" class="">3.1 Правила поведения на стадионе (3.3)</h2></div><div style="display:contents" dir="auto"><p id="c89e8f09-eff4-4fb0-89a0-7232f06bda13" class=""><a href="https://www.notion.so/320beaa863648140820cd2d3abc6bf7d">Открыть →</a></p></div><div style="display:contents" dir="auto"><p id="dd490341-e445-45ce-b404-15b33eb6002b" class=""><strong>Для кого:</strong> все сотрудники; текст размещается на объекте для клиентов</p></div><div style="display:contents" dir="auto"><p id="a8aa777a-61be-489e-9354-d67ff0aeffe0" class=""><strong>Содержит:</strong> правила для игроков (экипировка, покрытие), зрителей, детей и родителей, съёмка, санкции</p></div><div style="display:contents" dir="auto"><hr id="c76473eb-e80d-4cb6-9d40-ab17053411f5"/></div><div style="display:contents" dir="auto"><h2 id="d0b54cd1-f8c4-45f1-8010-4b6034acc7d6" class="">РАЗДЕЛ 4. БЕЗОПАСНОСТЬ</h2></div><div style="display:contents" dir="auto"><h2 id="cd989be5-234a-4a7e-9580-4c4a46521d29" class="">4.1 Травмы, конфликты и инциденты (2.7)</h2></div><div style="display:contents" dir="auto"><p id="93faa844-e5a9-4481-8377-1ad526368ebd" class=""><a href="https://www.notion.so/32fbeaa8636481fa9233d92d056fd636">Открыть →</a></p></div><div style="display:contents" dir="auto"><p id="374d0713-4594-4c26-8ab0-b665169a6fff" class=""><strong>Для кого:</strong> все сотрудники на объекте — ОБЯЗАТЕЛЬНО</p></div><div style="display:contents" dir="auto"><p id="f9abc481-66ac-4595-8ae1-94ca4c78aeae" class=""><strong>Содержит:</strong> краткий алгоритм при травме, деэскалация конфликтов, прочие инциденты, критерии эскалации</p></div><div style="display:contents" dir="auto"><blockquote id="17caeac4-2da6-4ef5-9405-a959fd670839" class="">⚠️ Связан с <strong>4.2</strong> (полная процедура при травме) и <strong>5.3</strong> (журнал инцидентов)</blockquote></div><div style="display:contents" dir="auto"><hr id="517303a7-1556-4a8e-af0b-8c855617f827"/></div><div style="display:contents" dir="auto"><h2 id="d387e310-5885-4184-99f1-725cb024c236" class="">4.2 Процедура при травме на объекте (3.6)</h2></div><div style="display:contents" dir="auto"><p id="7846e103-2c69-4ac5-8da5-2fc4503f38c3" class=""><a href="https://www.notion.so/320beaa8636481cb9449e1f89dd009ca">Открыть →</a></p></div><div style="display:contents" dir="auto"><p id="74ce457b-01f2-42cc-a7b3-ed5d1619a175" class=""><strong>Для кого:</strong> все сотрудники на объекте — ОБЯЗАТЕЛЬНО</p></div><div style="display:contents" dir="auto"><p id="42a88f21-fcc9-4713-b831-37b02db35dee" class=""><strong>Содержит:</strong> алгоритм действий (5 шагов), шаблон акта о травме, контакты экстренных служб</p></div><div style="display:contents" dir="auto"><blockquote id="19be2cd3-af39-420e-bf12-f05c731bcd47" class="">⚠️ Знать наизусть. Проверяется при аттестации.</blockquote></div><div style="display:contents" dir="auto"><hr id="a53f7334-1d2d-4b5c-8040-6d802775b4c9"/></div><div style="display:contents" dir="auto"><h2 id="07ba6d45-1134-462b-902f-e42906598de2" class="">4.3 Контроль качества и улучшения (2.9)</h2></div><div style="display:contents" dir="auto"><p id="c7347a73-4f65-443a-bb18-fa38c37710db" class=""><a href="https://www.notion.so/32fbeaa8636481848888cccbec420d55">Открыть →</a></p></div><div style="display:contents" dir="auto"><p id="97811506-fcd4-4f14-a7ed-9002a1b00e01" class=""><strong>Для кого:</strong> управляющий, администраторы</p></div><div style="display:contents" dir="auto"><p id="927d53b1-de97-4245-b188-953490eaad36" class=""><strong>Содержит:</strong> каналы обратной связи, журнал улучшений, еженедельный операционный разбор, метрики качества</p></div><div style="display:contents" dir="auto"><hr id="f62ff40f-69ae-4f8d-93e4-854427841249"/></div><div style="display:contents" dir="auto"><h2 id="37623501-0356-4ddf-9f81-66810d1536ff" class="">РАЗДЕЛ 5. СМЕНА</h2></div><div style="display:contents" dir="auto"><h2 id="039fd8a0-e935-4f3a-a43b-fec5305a6007" class="">5.1 Донесение правил до команды (3.7)</h2></div><div style="display:contents" dir="auto"><p id="4fb41abc-bdcd-47ce-965c-060044d00707" class=""><a href="https://www.notion.so/320beaa86364810d9ca9d655c6d65896">Открыть →</a></p></div><div style="display:contents" dir="auto"><p id="fb059a59-4381-4ee1-a9a0-1e45d4cec94c" class=""><strong>Для кого:</strong> администраторы, управляющий</p></div><div style="display:contents" dir="auto"><p id="d26fbc12-72eb-4643-8814-f0e137a2be34" class=""><strong>Содержит:</strong> инструктаж персонала, памятки на объект, шаблоны служебных сообщений</p></div><div style="display:contents" dir="auto"><hr id="f6ea311f-a9b7-4bc4-a3f0-0645a2faeaf4"/></div><div style="display:contents" dir="auto"><h2 id="bd4e2b83-4f4a-417f-b775-ec89fa10d7fb" class="">5.2 Чеклист открытия и закрытия смены (3.8)</h2></div><div style="display:contents" dir="auto"><p id="cf997e0a-5ce9-4acf-81ed-942cf1d55c99" class=""><a href="https://www.notion.so/320beaa86364817ea1a6ef007a589c68">Открыть →</a></p></div><div style="display:contents" dir="auto"><p id="22d18ab6-2446-4c7f-a087-29a128045929" class=""><strong>Для кого:</strong> администраторы</p></div><div style="display:contents" dir="auto"><p id="81e620c6-23b7-4989-98c6-0d7571cde490" class=""><strong>Содержит:</strong> пошаговый чеклист прихода (08:45), открытия и закрытия смены</p></div><div style="display:contents" dir="auto"><hr id="a1520b06-50cd-4d15-a311-194434764f6f"/></div><div style="display:contents" dir="auto"><h2 id="77641cad-3351-4495-8d63-de09f7737d0c" class="">5.3 Журнал смены и инцидентов (3.9)</h2></div><div style="display:contents" dir="auto"><p id="ee5e17fb-d433-48b8-8f4f-234d0cb29add" class=""><a href="https://www.notion.so/320beaa86364814ea4d2c41dbd08ad81">Открыть →</a></p></div><div style="display:contents" dir="auto"><p id="c5ef15c7-9e55-4a44-95d2-d251be4cedfa" class=""><strong>Для кого:</strong> администраторы</p></div><div style="display:contents" dir="auto"><p id="331eb19c-e3bc-4e39-b802-168520cea416" class=""><strong>Содержит:</strong> шаблоны ежедневных записей и записей по инцидентам, цепочка эскалации</p></div><div style="display:contents" dir="auto"><hr id="c5385b03-9176-451e-98fa-6df6978344f3"/></div><div style="display:contents" dir="auto"><h1 id="d374d5f0-de1e-4430-ad6a-b9430ee57cd0" class="">БЫСТРЫЙ ПОИСК ПО СИТУАЦИИ</h1></div><div style="display:contents" dir="ltr"><table id="f07c9681-87cd-4b3e-9cfa-6ab6099462fc" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="dc65a0d3-f572-42c4-86ce-cd588a29d387"><th id="EpoK" class="simple-table-header-color simple-table-header">Ситуация</th><th id="OoDG" class="simple-table-header-color simple-table-header">Куда смотреть</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="b2913bf4-87fa-4a8f-89dd-6945dc18b3b7"><td id="EpoK" class="">Кто-то нарушает правила на поле</td><td id="OoDG" class="">3.1 Правила поведения → Часть 5</td></tr></div><div style="display:contents" dir="ltr"><tr id="6902faaa-1b96-4fb1-beca-242c9b58e976"><td id="EpoK" class="">Съёмка на объекте — кто и что может</td><td id="OoDG" class="">3.1 Правила поведения → Раздел 2.6</td></tr></div><div style="display:contents" dir="ltr"><tr id="2835ae9d-db7e-46c2-a674-2cd5887e212d"><td id="EpoK" class="">Травма на объекте</td><td id="OoDG" class="">4.2 Процедура при травме (3.6)</td></tr></div><div style="display:contents" dir="ltr"><tr id="98a82ad7-6846-4bb5-a597-3d703a12ab67"><td id="EpoK" class="">Начинаю смену / заканчиваю</td><td id="OoDG" class="">5.2 Чеклист смены (3.8)</td></tr></div><div style="display:contents" dir="ltr"><tr id="036d99b6-393f-41a2-8927-3c18f6051078"><td id="EpoK" class="">Нестандартная ситуация / инцидент</td><td id="OoDG" class="">4.1 Травмы и инциденты (2.7) → Часть 5</td></tr></div><div style="display:contents" dir="ltr"><tr id="138bd006-c75a-4c71-94a6-ff9587de4cb0"><td id="EpoK" class="">Корпоративный клиент / лига / школа</td><td id="OoDG" class="">3.2 Регламент для партнёров (3.4)</td></tr></div><div style="display:contents" dir="ltr"><tr id="245ab907-289b-46c6-8b21-9d5f308a45ba"><td id="EpoK" class="">Забыл термин или понятие</td><td id="OoDG" class="">1.1 Базовые понятия (3.1)</td></tr></div><div style="display:contents" dir="ltr"><tr id="08701c8f-e260-40dd-8840-38d1531a339e"><td id="EpoK" class="">Сегодня выходной / турнирный день</td><td id="OoDG" class="">2.1 Сценарии работы (2.2) → нужный сценарий</td></tr></div><div style="display:contents" dir="ltr"><tr id="497ebfe8-dd6c-4d28-b4f6-b0b63fd5c0fc"><td id="EpoK" class="">Открываю / закрываю стадион</td><td id="OoDG" class="">2.2 Открытие и закрытие (2.3)</td></tr></div><div style="display:contents" dir="ltr"><tr id="da36c71e-b1d2-4a6c-bbf7-b0c82a5a80e8"><td id="EpoK" class="">Экстренное закрытие / ЧС</td><td id="OoDG" class="">2.1 Сценарии работы (2.2) → Сценарий 7</td></tr></div><div style="display:contents" dir="ltr"><tr id="7f785df5-cc04-4de6-9a7d-a72fba73801c"><td id="EpoK" class="">Инструктаж нового сотрудника</td><td id="OoDG" class="">5.1 Донесение правил (3.7) → Часть 3</td></tr></div><div style="display:contents" dir="ltr"><tr id="c791a18c-71fc-4b26-9219-b2d124883c49"><td id="EpoK" class="">Клиент пришёл — проверяю по расписанию</td><td id="OoDG" class="">2.4 Работа с клиентами (2.6) → Часть 2</td></tr></div><div style="display:contents" dir="ltr"><tr id="41b207a2-c76e-4639-a9d4-8ca9593b2fce"><td id="EpoK" class="">Клиент опоздал / не пришёл</td><td id="OoDG" class="">2.3 Управление расписанием (2.4) → Опоздания / Неявки</td></tr></div><div style="display:contents" dir="ltr"><tr id="b51061be-bcca-45a9-bf60-9da049de662c"><td id="EpoK" class="">Конфликт между командами</td><td id="OoDG" class="">4.1 Травмы, конфликты (2.7) → Часть 2</td></tr></div><div style="display:contents" dir="ltr"><tr id="8eb89d9a-02df-46d9-a8cd-2d67f7a0819d"><td id="EpoK" class="">Жалоба или идея по улучшению</td><td id="OoDG" class="">4.3 Контроль качества (2.9) → Журнал улучшений</td></tr></div><div style="display:contents" dir="ltr"><tr id="28b06078-eba5-4c25-8c99-5fbd2c30065a"><td id="EpoK" class="">Кто отвечает за что / кому звонить</td><td id="OoDG" class="">1.2 Роли и ответственность (2.1)</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><hr id="69077b3f-7bc5-40de-b29f-8ec53032d790"/></div><div style="display:contents" dir="auto"><blockquote id="ccc3a255-ee0e-4714-b3e7-6a004a806eb6" class="">📌 Все документы в Notion. При изменении регламента — управляющий уведомляет команду в чате. Дата обновления — в шапке каждого документа.</blockquote></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
